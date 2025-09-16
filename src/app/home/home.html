@@ -1,0 +1,125 @@
+<!-- Slider -->
+<div class="banner-slider">
+  <div class="banner-slide" [ngStyle]="{'background-image': 'url(' + banners[currentIndex] + ')'}"></div>
+  <button class="prev" mat-button (click)="prevBanner()">&#10094;</button>
+  <button class="next" mat-button (click)="nextBanner()">&#10095;</button>
+</div>
+
+<!-- Bienvenida -->
+<section class="banner-text">
+  <h1>Bienvenido a SENATI</h1>
+  <p>Formamos profesionales técnicos de excelencia para la industria.</p>
+  <button mat-raised-button color="primary">Ver Carreras</button>
+</section>
+
+<!-- Tarjetas -->
+<section class="cards">
+  <mat-card class="card">
+    <mat-card-title>Carreras Técnicas</mat-card-title>
+    <mat-card-content>Descubre nuestras carreras y programas técnicos.</mat-card-content>
+    <mat-card-actions>
+      <button mat-button color="accent">Ver más</button>
+    </mat-card-actions>
+  </mat-card>
+
+  <mat-card class="card">
+    <mat-card-title>Admisión</mat-card-title>
+    <mat-card-content>Conoce los requisitos y fechas de inscripción.</mat-card-content>
+    <mat-card-actions>
+      <button mat-button color="accent">Inscribirse</button>
+    </mat-card-actions>
+  </mat-card>
+
+  <mat-card class="card">
+    <mat-card-title>Noticias</mat-card-title>
+    <mat-card-content>Mantente actualizado con nuestras últimas noticias y eventos.</mat-card-content>
+    <mat-card-actions>
+      <button mat-button color="accent">Leer más</button>
+    </mat-card-actions>
+  </mat-card>
+</section>
+
+<!-- Nuevo bloque integrado -->
+<div class="container">
+
+  <!-- Header con título -->
+  <h2 class="title">-ESTÁ EN TI, DESAFIAR TUS PROPIOS LÍMITES-</h2>
+  <p class="subtitle">Senati - 63 años brindando la mejor educación</p>
+
+  <!-- Formulario búsqueda -->
+  <form class="search-form" (ngSubmit)="buscarCarreras()">
+    <select [(ngModel)]="selectedCarrera" name="carrera">
+      <option value="" disabled selected>Carreras</option>
+      <option *ngFor="let carrera of carreras" [value]="carrera">{{carrera}}</option>
+    </select>
+
+    <select [(ngModel)]="selectedEstudio" name="estudio">
+      <option value="" disabled selected>¿Qué quieres estudiar?</option>
+      <option *ngFor="let estudio of estudios" [value]="estudio">{{estudio}}</option>
+    </select>
+
+    <select [(ngModel)]="selectedSede" name="sede">
+      <option value="" disabled selected>¿En qué sede?</option>
+      <option *ngFor="let sede of sedes" [value]="sede">{{sede}}</option>
+    </select>
+
+    <button type="submit" class="btn-search">Buscar carreras</button>
+  </form>
+
+  <!-- Sección de admisión online -->
+  <section class="admision-online">
+    <div class="admision-left">
+      <h3><span class="blue-text">Admisión Online</span> 2025-20</h3>
+      <p>Iniciamos admisiones</p>
+    </div>
+    <div class="admision-center">
+      <p><b>A Nivel Nacional</b></p>
+      <p>Cierre de Inscripciones: 7 de Setiembre</p>
+
+      <p><b>Otras ciudades</b></p>
+      <a href="#">Ver calendario de admisiones &gt;</a>
+    </div>
+    <div class="admision-right">
+      <button class="btn-primary">Obtén más información</button>
+      <button class="btn-outline">Postula o revisa tu postulación aquí</button>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- Sección Sé un SENATINO -->
+  <section class="senatino">
+    <h2>-Sé un <span class="blue-text">SENATINO</span>-</h2>
+    <p class="subtitle">Estudia en SENATI</p>
+
+    <nav>
+      <a href="#" [class.active]="activeTab === 'modalidades'" (click)="activeTab='modalidades'">Modalidades de Admisión</a>
+      <a href="#" [class.active]="activeTab === 'nuevas'" (click)="activeTab='nuevas'">Carreras Nuevas</a>
+      <a href="#" [class.active]="activeTab === 'becas'" (click)="activeTab='becas'">Becas</a>
+    </nav>
+
+    <div *ngIf="activeTab === 'modalidades'" class="cards-container">
+      <div class="card">
+        <img src="img1.jpg" alt="Excelencia académica">
+        <h4>Excelencia académica</h4>
+        <p>Para participar en esta modalidad se requiere haber alcanzado un promedio de 14 o más, en el último año de educación secundaria.</p>
+        <button class="btn-outline">Ver más información</button>
+      </div>
+
+      <div class="card">
+        <img src="/img2.jpg" alt="Test de Entrada Online">
+        <h4>Test de Entrada Online</h4>
+        <p>El objetivo de esta modalidad es seleccionar ingresantes que reúnan las competencias básicas para acceder y desarrollar con éxito las carreras de formación profesional.</p>
+        <button class="btn-outline">Ver más información</button>
+      </div>
+
+      <div class="card">
+        <img src="/img3.jpg" alt="Deportista Calificado">
+        <h4>Deportista Calificado</h4>
+        <p>Esta modalidad se encuentra reconocida y reglamentada por leyes nacionales. Para ser admitidos deben contar con las acreditaciones respectivas de su condición.</p>
+        <button class="btn-outline">Ver más información</button>
+      </div>
+    </div>
+  </section>
+
+</div>

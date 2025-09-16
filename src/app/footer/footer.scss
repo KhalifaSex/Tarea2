@@ -1,0 +1,92 @@
+.footer {
+  background-color: #1e1f28;
+  color: #ccc;
+  font-family: Arial, sans-serif;
+  padding: 30px 10px;
+  font-size: 12px;
+}
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.column {
+  flex: 1;
+  min-width: 180px;
+  margin: 10px;
+}
+
+h4 {
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: white;
+}
+
+ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+ul li {
+  padding: 3px 0;
+  cursor: pointer;
+}
+
+ul li:hover {
+  text-decoration: underline;
+}
+
+strong {
+  font-weight: 700;
+  color: white;
+}
+
+.reclamos img,
+.ayuda img {
+  max-width: 150px;
+  margin-bottom: 10px;
+}
+
+.phone {
+  font-weight: 700;
+  color: white;
+  margin: 5px 0;
+}
+
+.email {
+  margin-top: 10px;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #444;
+  padding: 15px 0;
+  margin-top: 30px;
+  font-size: 11px;
+  color: #777;
+  display: flex;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 30px auto 0 auto;
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 10px;
+  }
+}

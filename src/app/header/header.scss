@@ -1,0 +1,88 @@
+:host {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+/* Top nav (parte superior) */
+.top-nav {
+  background-color: #0b0c17;
+  padding: 5px 20px;
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  a {
+    color: #7d7d7d;
+    text-decoration: none;
+  }
+
+  a.active {
+    color: #07a3f9;
+  }
+}
+
+/* Bottom nav (logo y menú principal) */
+.bottom-nav {
+  background: linear-gradient(90deg, #0b0c17 0%, #3a2e61 100%);
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+  color: white;
+  justify-content: space-between;
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    font-size: 18px;
+
+    img {
+      height: 30px;
+    }
+  }
+
+  ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+
+    a {
+      color: #d1cce7;
+      text-decoration: none;
+      font-weight: 500;
+
+      &.highlight {
+        color: #00b5ff;
+        font-weight: bold;
+      }
+    }
+  }
+}
+
+/* Media query para vista móvil */
+@media (max-width: 768px) {
+  .top-nav {
+    display: none; /* desaparece la parte superior en móviles */
+  }
+
+  .bottom-nav {
+    flex-direction: column;
+    align-items: flex-start;
+
+    ul {
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  }
+}
